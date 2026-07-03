@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro - PuntoLocal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #E8F4FD;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 650px;
+            width: 100%;
+        }
+        h1 { color: #1A3A5C; text-align: center; font-size: 2.5em; }
+        h1 span { color: #28A745; }
+        .subtitulo { text-align: center; color: #4A9BD9; margin-bottom: 20px; }
+        .destacado {
+            background: #E8F4FD;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            border-left: 4px solid #4A9BD9;
+        }
+        .destacado p { margin: 0; color: #1A3A5C; font-weight: bold; }
+        .destacado small { color: #6c757d; font-size: 0.9em; }
+        
+        .perfil-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .perfil-card {
+            border: 3px solid #E8F4FD;
+            border-radius: 15px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #F9FBFD;
+        }
+        .perfil-card:hover { transform: scale(1.03); }
+        .perfil-card .icono { font-size: 2.5em; display: block; }
+        .perfil-card .titulo { font-weight: bold; color: #1A3A5C; margin: 5px 0; }
+        .perfil-card .descripcion { font-size: 0.8em; color: #6c757d; }
+        .perfil-card.seleccionada {
+            border-color: #4A9BD9;
+            background: #E8F4FD;
+            box-shadow: 0 0 20px rgba(74, 155, 217, 0.2);
+        }
+        
+        form label { display: block; font-weight: bold; margin-top: 15px; color: #1A3A5C; }
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4A9BD9;
+            border-radius: 10px;
+            margin-top: 5px;
+            font-size: 1em;
+        }
+        .help-text { font-size: 0.85em; color: #6c757d; margin-top: 5px; }
+        .password-wrapper {
+            position: relative;
+        }
+        .password-wrapper input {
+            width: 100%;
+            padding: 10px 40px 10px 10px;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2em;
+            line-height: 1;
+            color: #4A9BD9;
+            user-select: none;
+            background: none;
+            border: none;
+            padding: 0;
+            transition: all 0.2s ease;
+        }
+        .toggle-password:hover {
+            color: #2E6B9E;
+        }
+        
+        form button {
+            width: 100%;
+            padding: 15px;
+            background: #28A745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        form button:hover { background: #1e7e34; }
+        .link { text-align: center; margin-top: 20px; }
+        .link a { color: #4A9BD9; text-decoration: none; }
+        .mensaje { padding: 15px; background: #d4edda; color: #155724; border-radius: 10px; margin-bottom: 20px; }
+        .error-mensaje { padding: 15px; background: #f8d7da; color: #721c24; border-radius: 10px; margin-bottom: 20px; }
+        .campo-opcional { color: #6c757d; font-weight: normal; }
+        .seccion-titulo {
+            color: #4A9BD9;
+            margin-top: 30px;
+            border-bottom: 2px solid #4A9BD9;
+            padding-bottom: 10px;
+        }
+        .hidden { display: none; }
+        .password-validacion { list-style: none; padding: 0; margin-top: 5px; }
+        .password-validacion li { font-size: 0.85em; color: #6c757d; padding: 2px 0; }
+        .password-validacion li.valid { color: #28A745; }
+        .password-validacion li.invalid { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Punto<span>Local</span></h1>
+        <p class="subtitulo">Creá tu cuenta para empezar a vender</p>
+
+        <div class="destacado">
+            <p>📋 Completá el formulario para empezar a vender en PuntoLocal.</p>
+            <small>Luego de registrarte, esperá la activación por parte del administrador.</small>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="error-mensaje">
+                <strong>Por favor, corregí los siguientes errores:</strong>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" id="registroForm">
+            {% csrf_token %}
+
+            <!-- ========================================== -->
+            <!-- PERFIL                                      -->
+            <!-- ========================================== -->
+            <h3 class="seccion-titulo">🎯 Elegí tu perfil</h3>
+            
+            <div class="perfil-grid">
+                <div class="perfil-card" data-perfil="vender" onclick="seleccionarPerfil('vender')">
+                    <span class="icono">🏪</span>
+                    <div class="titulo">QUIERO VENDER</div>
+                    <div class="descripcion">Quiero vender mis productos o servicios</div>
+                </div>
+                <div class="perfil-card" data-perfil="comprar" onclick="seleccionarPerfil('comprar')">
+                    <span class="icono">🛒</span>
+                    <div class="titulo">QUIERO COMPRAR</div>
+                    <div class="descripcion">Quiero comprar productos locales</div>
+                </div>
+                <div class="perfil-card" data-perfil="repartir" onclick="seleccionarPerfil('repartir')">
+                    <span class="icono">🛵</span>
+                    <div class="titulo">QUIERO REPARTIR</div>
+                    <div class="descripcion">Quiero repartir pedidos</div>
+                </div>
+            </div>
+            <input type="hidden" name="perfil" id="id_perfil" value="comprar">
+
+            <!-- ========================================== -->
+            <!-- DATOS DEL USUARIO                         -->
+            <!-- ========================================== -->
+            <h3 class="seccion-titulo">🔐 Datos de la cuenta</h3>
+
+            <label for="id_username">Usuario:</label>
+            <input type="text" name="username" id="id_username" required>
+            <div class="help-text">Obligatorio. Máximo 150 caracteres. Letras, números y @/./+/-/_</div>
+
+            <label for="id_first_name">Nombre:</label>
+            <input type="text" name="first_name" id="id_first_name" required>
+
+            <label for="id_last_name">Apellido:</label>
+            <input type="text" name="last_name" id="id_last_name" required>
+
+            <label for="id_email">Email:</label>
+            <input type="email" name="email" id="id_email" required>
+
+            <label for="id_password1">Contraseña:</label>
+            <div class="password-wrapper">
+                <input type="password" name="password1" id="id_password1" required>
+                <span class="toggle-password" id="toggle_password1" onclick="togglePassword('id_password1', 'toggle_password1')">👁️</span>
+            </div>
+            <ul class="password-validacion" id="password_help">
+                <li id="length">❌ Mínimo 8 caracteres</li>
+                <li id="common">✅ No es una contraseña común</li>
+                <li id="numeric">✅ Tiene letras y números</li>
+                <li id="similar">❌ No puede ser similar a tu usuario</li>
+            </ul>
+
+            <label for="id_password2">Confirmación de contraseña:</label>
+            <div class="password-wrapper">
+                <input type="password" name="password2" id="id_password2" required>
+                <span class="toggle-password" id="toggle_password2" onclick="togglePassword('id_password2', 'toggle_password2')">👁️</span>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DATOS DE CONTACTO Y UBICACIÓN              -->
+            <!-- ========================================== -->
+            <h3 class="seccion-titulo">📍 Datos de contacto y ubicación</h3>
+
+            <label for="id_telefono">Teléfono:</label>
+            <input type="text" name="telefono" id="id_telefono" required>
+
+            <label for="id_localidad">Localidad (ciudad/pueblo):</label>
+            <input type="text" name="localidad" id="id_localidad" required>
+            <div class="help-text">Ej: Pichanal, Salta</div>
+
+            <label for="id_provincia">Provincia:</label>
+            <select name="provincia" id="id_provincia" required>
+                <option value="buenos_aires">Buenos Aires</option>
+                <option value="caba">CABA</option>
+                <option value="catamarca">Catamarca</option>
+                <option value="chaco">Chaco</option>
+                <option value="chubut">Chubut</option>
+                <option value="cordoba">Córdoba</option>
+                <option value="corrientes">Corrientes</option>
+                <option value="entre_rios">Entre Ríos</option>
+                <option value="formosa">Formosa</option>
+                <option value="jujuy">Jujuy</option>
+                <option value="la_pampa">La Pampa</option>
+                <option value="la_rioja">La Rioja</option>
+                <option value="mendoza">Mendoza</option>
+                <option value="misiones">Misiones</option>
+                <option value="neuquen">Neuquén</option>
+                <option value="rio_negro">Río Negro</option>
+                <option value="salta">Salta</option>
+                <option value="san_juan">San Juan</option>
+                <option value="san_luis">San Luis</option>
+                <option value="santa_cruz">Santa Cruz</option>
+                <option value="santa_fe">Santa Fe</option>
+                <option value="santiago_del_estero">Santiago del Estero</option>
+                <option value="tierra_del_fuego">Tierra del Fuego</option>
+                <option value="tucuman">Tucumán</option>
+            </select>
+            <div class="help-text">Seleccioná tu provincia.</div>
+
+            <label for="id_pais">País:</label>
+            <select name="pais" id="id_pais">
+                <option value="argentina">Argentina</option>
+                <option value="chile">Chile</option>
+                <option value="uruguay">Uruguay</option>
+                <option value="paraguay">Paraguay</option>
+                <option value="bolivia">Bolivia</option>
+                <option value="peru">Perú</option>
+                <option value="colombia">Colombia</option>
+                <option value="otros">Otros</option>
+            </select>
+
+            <label for="id_direccion_local">Dirección del local <span class="campo-opcional">(Opcional)</span></label>
+            <textarea name="direccion_local" id="id_direccion_local" rows="2" placeholder="Ej: Av. San Martín 123"></textarea>
+            <div class="help-text">Dejá vacío si no tenés local físico (vendés online o desde casa).</div>
+
+            <!-- ========================================== -->
+            <!-- DATOS DEL COMERCIO (SOLO SI VENDE)         -->
+            <!-- ========================================== -->
+            <div id="campos_comercio" class="hidden">
+                <h3 class="seccion-titulo">📦 Datos de tu comercio</h3>
+
+                <label for="id_nombre_local">Nombre del comercio:</label>
+                <input type="text" name="nombre_local" id="id_nombre_local">
+                <div class="help-text">Ej: Panadería El Trigal</div>
+
+                <label for="id_rubro">Rubro:</label>
+                <select name="rubro" id="id_rubro">
+                    <option value="comida">Comida / Gastronomía</option>
+                    <option value="bebidas">Bebidas</option>
+                    <option value="verduras">Verdulería / Frutería</option>
+                    <option value="almacen">Almacén / Despensa</option>
+                    <option value="panaderia">Panadería / Pastelería</option>
+                    <option value="carniceria">Carnicería / Pescadería</option>
+                    <option value="indumentaria">Indumentaria / Vestimenta</option>
+                    <option value="herramientas">Herramientas / Ferretería</option>
+                    <option value="electronica">Electrónica / Tecnología</option>
+                    <option value="farmacia">Farmacia / Botica</option>
+                    <option value="mecanica_autos">Mecánica de Autos</option>
+                    <option value="mecanica_motos">Mecánica de Motos</option>
+                    <option value="repuestos">Repuestos / Autopartes</option>
+                    <option value="servicios">Servicios (peluquería, lavandería, etc.)</option>
+                    <option value="online">Venta online / E-commerce</option>
+                    <option value="otros">Otros</option>
+                </select>
+                <div class="help-text">Seleccioná la categoría que mejor describa tu negocio.</div>
+
+                <label for="id_whatsapp_comercio">WhatsApp del comercio:</label>
+                <input type="text" name="whatsapp_comercio" id="id_whatsapp_comercio">
+                <div class="help-text">Ej: 3812345678</div>
+
+                <label for="id_descripcion_comercio">Descripción del comercio:</label>
+                <textarea name="descripcion_comercio" id="id_descripcion_comercio" rows="3" placeholder="Breve descripción de tu negocio"></textarea>
+
+                <label for="id_horario_atencion">Horario de atención:</label>
+                <input type="text" name="horario_atencion" id="id_horario_atencion" placeholder="Ej: Lun-Vie 8am a 6pm">
+            </div>
+
+            <button type="submit">🚀 Crear cuenta</button>
+        </form>
+
+        <div class="link">
+            ¿Ya tenés cuenta? <a href="{% url 'login' %}">Iniciá sesión</a>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(inputId, toggleId) {
+            const input = document.getElementById(inputId);
+            const toggle = document.getElementById(toggleId);
+            if (input.type === "password") {
+                input.type = "text";
+                toggle.textContent = "🙈";
+            } else {
+                input.type = "password";
+                toggle.textContent = "👁️";
+            }
+        }
+
+        function seleccionarPerfil(perfil) {
+            document.getElementById('id_perfil').value = perfil;
+            
+            document.querySelectorAll('.perfil-card').forEach(card => {
+                card.classList.remove('seleccionada');
+                if (card.dataset.perfil === perfil) {
+                    card.classList.add('seleccionada');
+                }
+            });
+
+            const camposComercio = document.getElementById('campos_comercio');
+            if (perfil === 'vender') {
+                camposComercio.classList.remove('hidden');
+            } else {
+                camposComercio.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('id_password1').addEventListener('input', function() {
+            const password = this.value;
+            const username = document.getElementById('id_username').value || '';
+
+            const lengthEl = document.getElementById('length');
+            if (password.length >= 8) {
+                lengthEl.className = 'valid';
+                lengthEl.textContent = '✅ Mínimo 8 caracteres';
+            } else {
+                lengthEl.className = 'invalid';
+                lengthEl.textContent = '❌ Mínimo 8 caracteres';
+            }
+
+            const commonEl = document.getElementById('common');
+            if (['12345678', 'password', '123456789', 'qwerty', 'abc123', '111111', 'admin'].includes(password.toLowerCase())) {
+                commonEl.className = 'invalid';
+                commonEl.textContent = '❌ No puede ser una contraseña común';
+            } else {
+                commonEl.className = 'valid';
+                commonEl.textContent = '✅ No es una contraseña común';
+            }
+
+            const numericEl = document.getElementById('numeric');
+            if (/^\d+$/.test(password)) {
+                numericEl.className = 'invalid';
+                numericEl.textContent = '❌ No puede ser solo números';
+            } else {
+                numericEl.className = 'valid';
+                numericEl.textContent = '✅ Tiene letras y números';
+            }
+
+            const similarEl = document.getElementById('similar');
+            if (username && password.toLowerCase().includes(username.toLowerCase())) {
+                similarEl.className = 'invalid';
+                similarEl.textContent = '❌ No puede ser similar a tu usuario';
+            } else {
+                similarEl.className = 'valid';
+                similarEl.textContent = '✅ No es similar a tu usuario';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            seleccionarPerfil('comprar');
+        });
+    </script>
+</body>
+</html>

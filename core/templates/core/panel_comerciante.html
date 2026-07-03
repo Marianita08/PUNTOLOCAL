@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel - PuntoLocal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #E8F4FD;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        h1 { color: #1A3A5C; margin: 0; }
+        h1 span { color: #28A745; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+        }
+        .btn-verde { background: #28A745; color: white; }
+        .btn-verde:hover { background: #1e7e34; }
+        .btn-azul { background: #4A9BD9; color: white; }
+        .btn-azul:hover { background: #2E6B9E; }
+        .btn-rojo { background: #dc3545; color: white; }
+        .btn-rojo:hover { background: #c82333; }
+        .btn-gris { background: #6c757d; color: white; }
+        .btn-gris:hover { background: #5a6268; }
+
+        /* === TARJETA DE INFORMACIÓN DEL COMERCIO === */
+        .comercio-info {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: #E8F4FD;
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin: 20px 0;
+            border-left: 5px solid #4A9BD9;
+            flex-wrap: wrap;
+        }
+        .comercio-info .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            overflow: hidden;
+            border: 3px solid #4A9BD9;
+            flex-shrink: 0;
+        }
+        .comercio-info .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .comercio-info .datos {
+            flex: 1;
+        }
+        .comercio-info .datos .nombre {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1A3A5C;
+        }
+        .comercio-info .datos .detalle {
+            color: #2E6B9E;
+            font-size: 1em;
+            margin: 3px 0;
+        }
+        .comercio-info .datos .detalle strong {
+            color: #1A3A5C;
+        }
+        .comercio-info .datos .whatsapp {
+            display: inline-block;
+            margin-top: 8px;
+            background: #28A745;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        .comercio-info .datos .whatsapp:hover {
+            background: #1e7e34;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .producto-card {
+            background: white;
+            border: 1px solid #4A9BD9;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .producto-card .foto {
+            height: 150px;
+            background: #E8F4FD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            overflow: hidden;
+        }
+        .producto-card .foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .producto-card .info {
+            padding: 15px;
+        }
+        .producto-card .nombre {
+            font-weight: bold;
+            color: #1A3A5C;
+        }
+        .producto-card .precio {
+            color: #28A745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .producto-card .categoria {
+            color: #888;
+            font-size: 0.8em;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+        .badge-verde { background: #28A745; color: white; }
+        .badge-rojo { background: #dc3545; color: white; }
+        .acciones {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-small {
+            padding: 5px 12px;
+            font-size: 0.85em;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+        }
+        .btn-editar { background: #ffc107; color: #1A3A5C; }
+        .btn-eliminar { background: #dc3545; color: white; }
+        .btn-desactivar { background: #6c757d; color: white; }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+        .empty-state .icono { font-size: 4em; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Punto<span>Local</span></h1>
+            <div>
+                <!-- AHORA EL BOTÓN VA AL PANEL (SE QUEDA ACÁ) -->
+                <a href="{% url 'panel_comerciante' %}" class="btn btn-azul">🏪 Mi Panel</a>
+                <a href="{% url 'home' %}" class="btn btn-gris">🏠 Inicio</a>
+                <a href="{% url 'logout' %}" class="btn btn-rojo">🚪 Cerrar sesión</a>
+            </div>
+        </div>
+
+        <h2>📋 Panel de Control</h2>
+
+        <!-- ========================================== -->
+        <!-- TARJETA DE INFORMACIÓN DEL COMERCIO         -->
+        <!-- ========================================== -->
+        <div class="comercio-info">
+            <div class="logo">
+                {% if comercio.logo %}
+                    <img src="{{ comercio.logo.url }}" alt="{{ comercio.nombre_local }}">
+                {% else %}
+                    🏪
+                {% endif %}
+            </div>
+            <div class="datos">
+                <div class="nombre">{{ comercio.nombre_local }}</div>
+                <div class="detalle"><strong>📍</strong> {{ comercio.direccion }}</div>
+                <div class="detalle"><strong>📂</strong> {{ comercio.get_rubro_display }}</div>
+                <div class="detalle"><strong>⏰</strong> {{ comercio.horario_atencion|default:"Horario no configurado" }}</div>
+                <div class="detalle"><strong>📝</strong> {{ comercio.descripcion|default:"Sin descripción" }}</div>
+                <a href="https://wa.me/{{ comercio.whatsapp }}" class="whatsapp" target="_blank">📱 WhatsApp</a>
+            </div>
+        </div>
+
+        <div style="margin: 20px 0;">
+            <a href="{% url 'onboarding_fotos' %}" class="btn btn-verde">➕ Agregar producto</a>
+            <a href="{% url 'onboarding_logo' %}" class="btn btn-azul">🖼️ Cambiar logo</a>
+            <a href="{% url 'onboarding_horarios' %}" class="btn btn-azul">⏰ Cambiar horarios</a>
+        </div>
+
+        <h3>📦 Mis productos</h3>
+        {% if productos %}
+            <div class="productos-grid">
+                {% for producto in productos %}
+                <div class="producto-card">
+                    <div class="foto">
+                        {% if producto.foto %}
+                            <img src="{{ producto.foto.url }}" alt="{{ producto.nombre }}">
+                        {% else %}
+                            📦
+                        {% endif %}
+                    </div>
+                    <div class="info">
+                        <div class="nombre">{{ producto.nombre }}</div>
+                        <div class="precio">${{ producto.precio }}</div>
+                        <div class="categoria">{{ producto.get_categoria_display }}</div>
+                        {% if producto.disponible %}
+                            <span class="badge badge-verde">✅ Disponible</span>
+                        {% else %}
+                            <span class="badge badge-rojo">❌ No disponible</span>
+                        {% endif %}
+                        <div class="acciones">
+                            <a href="#" class="btn-small btn-editar">✏️ Editar</a>
+                            <a href="#" class="btn-small btn-desactivar">🔇 Desactivar</a>
+                            <a href="#" class="btn-small btn-eliminar">🗑️ Eliminar</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <span class="icono">📦</span>
+                <p>No tenés productos cargados.</p>
+                <a href="{% url 'onboarding_fotos' %}" class="btn btn-verde">➕ Agregar tu primer producto</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

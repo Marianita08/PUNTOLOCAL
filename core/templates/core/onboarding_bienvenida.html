@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bienvenido - PuntoLocal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F4FD, #D4E8F5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 { color: #1A3A5C; font-size: 2.8em; }
+        h1 span { color: #28A745; }
+        .icono-grande { font-size: 4em; margin: 20px 0; }
+        .mensaje-bienvenida {
+            background: #E8F4FD;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #4A9BD9;
+            text-align: left;
+        }
+        .mensaje-bienvenida h2 { color: #1A3A5C; margin-bottom: 10px; }
+        .mensaje-bienvenida p { color: #2E6B9E; font-size: 1.1em; line-height: 1.6; }
+        .mensaje-bienvenida strong { color: #1A3A5C; }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+        .btn-primario { background: #28A745; color: white; }
+        .btn-primario:hover { background: #1e7e34; transform: scale(1.05); }
+        .btn-secundario { background: #6c757d; color: white; }
+        .btn-secundario:hover { background: #5a6268; }
+        .footer { margin-top: 30px; color: #6c757d; font-size: 0.9em; }
+        .lista-pasos {
+            text-align: left;
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .lista-pasos li {
+            padding: 10px 0;
+            border-bottom: 1px solid #E8F4FD;
+            color: #1A3A5C;
+            font-size: 1.05em;
+        }
+        .lista-pasos li strong { color: #28A745; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Punto<span>Local</span></h1>
+        
+        <div class="icono-grande">🎯</div>
+        
+        <div class="mensaje-bienvenida">
+            <h2>✨ ¡Hola, {{ comercio_nombre }}!</h2>
+            <p>
+                <strong>"Tu negocio ya tiene vida.</strong><br>
+                Ahora, <strong>ponele tu alma</strong>."
+            </p>
+            <br>
+            <p>
+                Esto no es solo un perfil. <br>
+                Esto es tu <strong>vidriera al mundo</strong>.<br>
+                Es el lugar donde tu pueblo va a conocerte.<br>
+                Es la primera impresión que tus clientes van a tener de vos.
+            </p>
+            <br>
+            <p style="font-style: italic; color: #1A3A5C;">
+                "Y como en la vida, <strong>la primera impresión es la que queda</strong>."
+            </p>
+        </div>
+
+        <div style="margin: 30px 0; text-align: left;">
+            <p style="color: #1A3A5C; font-size: 1.1em; margin-bottom: 10px;">📋 En los próximos pasos vas a:</p>
+            <ul class="lista-pasos">
+                <li>✅ <strong>Subir tu logo</strong> (tu firma en el mundo)</li>
+                <li>✅ <strong>Subir fotos de tus productos</strong> (mostrá tu trabajo)</li>
+                <li>✅ <strong>Configurar tus horarios</strong> (decí cuándo encontrarte)</li>
+                <li>✅ <strong>¡Tu negocio con alma!</strong> 🚀</li>
+            </ul>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'home' %}" class="btn btn-secundario">⬅️ Salir</a>
+            <a href="{% url 'onboarding_logo' %}" class="btn btn-primario">Ponele cara a tu sueño →</a>
+        </div>
+
+        <div class="footer">
+            <p>PuntoLocal - El punto de encuentro del comercio de tu ciudad</p>
+        </div>
+    </div>
+</body>
+</html>

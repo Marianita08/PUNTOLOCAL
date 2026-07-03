@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tu Logo - PuntoLocal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F4FD, #D4E8F5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            max-width: 700px;
+            width: 100%;
+        }
+        h1 { color: #1A3A5C; font-size: 2.5em; text-align: center; }
+        h1 span { color: #28A745; }
+        .icono-grande { font-size: 4em; text-align: center; margin: 20px 0; }
+        .subtitulo { text-align: center; color: #4A9BD9; margin-bottom: 30px; }
+        .mensaje {
+            background: #E8F4FD;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #4A9BD9;
+        }
+        .mensaje p { color: #2E6B9E; font-size: 1.05em; line-height: 1.6; }
+        .mensaje strong { color: #1A3A5C; }
+        .dropzone {
+            border: 3px dashed #4A9BD9;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            background: #F9FBFD;
+        }
+        .dropzone:hover { border-color: #28A745; background: #E8F4FD; }
+        .dropzone .icono { font-size: 3em; display: block; margin-bottom: 10px; }
+        .dropzone p { color: #6c757d; }
+        .dropzone input { display: none; }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primario { background: #28A745; color: white; }
+        .btn-primario:hover { background: #1e7e34; transform: scale(1.05); }
+        .btn-secundario { background: #6c757d; color: white; }
+        .btn-secundario:hover { background: #5a6268; }
+        .btn-verde { background: #28A745; color: white; }
+        .btn-verde:hover { background: #1e7e34; }
+        .footer { margin-top: 30px; color: #6c757d; font-size: 0.9em; text-align: center; }
+        .progreso { margin-top: 30px; }
+        .barra {
+            background: #E8F4FD;
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .barra .relleno {
+            background: #28A745;
+            height: 100%;
+            width: 20%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+        .progreso-texto { text-align: right; color: #6c757d; font-size: 0.9em; margin-top: 5px; }
+        .logo-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin: 10px auto;
+            display: block;
+            border-radius: 15px;
+            border: 2px solid #E8F4FD;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Punto<span>Local</span></h1>
+        <div class="icono-grande">✨</div>
+        <p class="subtitulo">Tu logo - Tu firma en el mundo</p>
+
+        <div class="mensaje">
+            <p>
+                <strong>"Indiana, tu logo es tu firma.</strong><br>
+                Es lo primero que tus clientes van a ver.<br>
+                Es lo que van a recordar.<br>
+                Es lo que va a estar en la mente de tu pueblo cuando piensen en vos."
+            </p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="dropzone" onclick="document.getElementById('logo_input').click()">
+                <span class="icono">🖼️</span>
+                <p><strong>Subí tu logo</strong></p>
+                <p style="font-size: 0.9em;">Hacé clic para seleccionar una imagen</p>
+                <input type="file" name="logo" id="logo_input" accept="image/*" onchange="previewLogo(event)">
+            </div>
+
+            <div id="logo_preview_container" style="display: none; text-align: center; margin: 20px 0;">
+                <img id="logo_preview" class="logo-preview" alt="Vista previa del logo">
+                <p style="color: #28A745; font-weight: bold;">✅ Logo seleccionado</p>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                <a href="{% url 'onboarding_bienvenida' %}" class="btn btn-secundario">⬅️ Atrás</a>
+                <button type="submit" class="btn btn-primario">✅ Subir y continuar</button>
+            </div>
+        </form>
+
+        <div class="progreso">
+            <div class="barra">
+                <div class="relleno" style="width: 20%;"></div>
+            </div>
+            <div class="progreso-texto">20% completado</div>
+        </div>
+
+        <div class="footer">
+            <p>PuntoLocal - El punto de encuentro del comercio de tu ciudad</p>
+        </div>
+    </div>
+
+    <script>
+        function previewLogo(event) {
+            const container = document.getElementById('logo_preview_container');
+            const preview = document.getElementById('logo_preview');
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    container.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>

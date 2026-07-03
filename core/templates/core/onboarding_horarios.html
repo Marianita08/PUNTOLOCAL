@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Horarios - PuntoLocal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F4FD, #D4E8F5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            max-width: 700px;
+            width: 100%;
+        }
+        h1 { color: #1A3A5C; font-size: 2.5em; text-align: center; }
+        h1 span { color: #28A745; }
+        .icono-grande { font-size: 4em; text-align: center; margin: 20px 0; }
+        .subtitulo { text-align: center; color: #4A9BD9; margin-bottom: 30px; }
+        .mensaje {
+            background: #E8F4FD;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #4A9BD9;
+        }
+        .mensaje p { color: #2E6B9E; font-size: 1.05em; line-height: 1.6; }
+        .mensaje strong { color: #1A3A5C; }
+        .campo-horario {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .campo-horario label {
+            font-weight: bold;
+            color: #1A3A5C;
+            min-width: 100px;
+        }
+        .campo-horario input[type="text"] {
+            padding: 10px;
+            border: 2px solid #4A9BD9;
+            border-radius: 10px;
+            font-size: 1em;
+            flex: 1;
+            min-width: 150px;
+        }
+        .campo-horario input[type="text"]:focus {
+            outline: none;
+            border-color: #28A745;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primario { background: #28A745; color: white; }
+        .btn-primario:hover { background: #1e7e34; transform: scale(1.05); }
+        .btn-secundario { background: #6c757d; color: white; }
+        .btn-secundario:hover { background: #5a6268; }
+        .footer { margin-top: 30px; color: #6c757d; font-size: 0.9em; text-align: center; }
+        .progreso { margin-top: 30px; }
+        .barra {
+            background: #E8F4FD;
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .barra .relleno {
+            background: #28A745;
+            height: 100%;
+            width: 60%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+        .progreso-texto { text-align: right; color: #6c757d; font-size: 0.9em; margin-top: 5px; }
+        .help-text { color: #6c757d; font-size: 0.85em; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Punto<span>Local</span></h1>
+        <div class="icono-grande">⏰</div>
+        <p class="subtitulo">Horarios - Decí cuándo encontrarte</p>
+
+        <div class="mensaje">
+            <p>
+                <strong>"Indiana, tus clientes necesitan saber cuándo podés estar con ellos.</strong><br>
+                No hay nada más frustrante que querer comprar y no encontrar a nadie.<br>
+                Ponele horario a tu negocio y decile a tu pueblo: <strong>'Estoy acá para vos.'</strong>
+            </p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="campo-horario">
+                <label>📅 Horario de atención</label>
+                <input type="text" name="horario_atencion" value="{{ comercio.horario_atencion }}" placeholder="Ej: Lun-Vie 8am a 6pm, Sáb 8am a 1pm">
+            </div>
+            <div class="help-text">💡 Ejemplo: "Lunes a Viernes 8:00 a 20:00, Sábados 8:00 a 18:00"</div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
+                <a href="{% url 'onboarding_fotos' %}" class="btn btn-secundario">⬅️ Atrás</a>
+                <button type="submit" class="btn btn-primario">✅ Guardar y continuar</button>
+            </div>
+        </form>
+
+        <div class="progreso">
+            <div class="barra">
+                <div class="relleno" style="width: 60%;"></div>
+            </div>
+            <div class="progreso-texto">60% completado</div>
+        </div>
+
+        <div class="footer">
+            <p>PuntoLocal - El punto de encuentro del comercio de tu ciudad</p>
+        </div>
+    </div>
+</body>
+</html>

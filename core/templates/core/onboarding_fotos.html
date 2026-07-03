@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fotos de productos - PuntoLocal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F4FD, #D4E8F5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 { color: #1A3A5C; font-size: 2.5em; text-align: center; }
+        h1 span { color: #28A745; }
+        .icono-grande { font-size: 4em; text-align: center; margin: 20px 0; }
+        .subtitulo { text-align: center; color: #4A9BD9; margin-bottom: 30px; }
+        .mensaje {
+            background: #E8F4FD;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #4A9BD9;
+        }
+        .mensaje p { color: #2E6B9E; font-size: 1.05em; line-height: 1.6; }
+        .mensaje strong { color: #1A3A5C; }
+        .producto-foto {
+            background: #F9FBFD;
+            border: 2px solid #E8F4FD;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .producto-foto .info { flex: 1; }
+        .producto-foto .info .nombre { font-weight: bold; color: #1A3A5C; }
+        .producto-foto .info .precio { color: #28A745; font-weight: bold; }
+        .dropzone {
+            border: 2px dashed #4A9BD9;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            flex: 1;
+            min-width: 150px;
+        }
+        .dropzone:hover { border-color: #28A745; background: #E8F4FD; }
+        .dropzone input { display: none; }
+        .dropzone .icono { font-size: 2em; display: block; }
+        .dropzone p { color: #6c757d; font-size: 0.9em; margin: 0; }
+        .preview-mini {
+            max-width: 80px;
+            max-height: 80px;
+            border-radius: 10px;
+            border: 2px solid #E8F4FD;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primario { background: #28A745; color: white; }
+        .btn-primario:hover { background: #1e7e34; transform: scale(1.05); }
+        .btn-secundario { background: #6c757d; color: white; }
+        .btn-secundario:hover { background: #5a6268; }
+        .footer { margin-top: 30px; color: #6c757d; font-size: 0.9em; text-align: center; }
+        .progreso { margin-top: 30px; }
+        .barra {
+            background: #E8F4FD;
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .barra .relleno {
+            background: #28A745;
+            height: 100%;
+            width: 40%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+        .progreso-texto { text-align: right; color: #6c757d; font-size: 0.9em; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Punto<span>Local</span></h1>
+        <div class="icono-grande">📸</div>
+        <p class="subtitulo">Fotos de tus productos - Mostrale al mundo lo que vendés</p>
+
+        <div class="mensaje">
+            <p>
+                <strong>"Indiana, cada producto que vendés tiene una historia.</strong><br>
+                Mostrá esa historia. Mostrá el trabajo, el esfuerzo, la pasión.<br>
+                Mostrá por qué elegirte a vos y no a otro."
+            </p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <p style="color: #6c757d; margin: 15px 0;"><strong>📦 Tus productos</strong></p>
+            
+            {% for producto in productos %}
+            <div class="producto-foto">
+                <div class="info">
+                    <div class="nombre">{{ producto.nombre }}</div>
+                    <div class="precio">${{ producto.precio }}</div>
+                </div>
+                {% if producto.foto %}
+                    <img src="{{ producto.foto.url }}" class="preview-mini" alt="{{ producto.nombre }}">
+                {% else %}
+                    <div class="dropzone" onclick="document.getElementById('foto_{{ producto.id }}').click()">
+                        <span class="icono">📷</span>
+                        <p>Subir foto</p>
+                        <input type="file" name="foto_{{ producto.id }}" id="foto_{{ producto.id }}" accept="image/*" onchange="previewProductoFoto(event, 'preview_{{ producto.id }}')">
+                    </div>
+                    <img id="preview_{{ producto.id }}" class="preview-mini" style="display: none;" alt="Vista previa">
+                {% endif %}
+            </div>
+            {% empty %}
+            <p style="color: #888; text-align: center;">No tenés productos cargados. <a href="{% url 'onboarding_producto' %}">Agregá tu primer producto</a></p>
+            {% endfor %}
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                <a href="{% url 'onboarding_logo' %}" class="btn btn-secundario">⬅️ Atrás</a>
+                <button type="submit" class="btn btn-primario">✅ Subir y continuar</button>
+            </div>
+        </form>
+
+        <div class="progreso">
+            <div class="barra">
+                <div class="relleno" style="width: 40%;"></div>
+            </div>
+            <div class="progreso-texto">40% completado</div>
+        </div>
+
+        <div class="footer">
+            <p>PuntoLocal - El punto de encuentro del comercio de tu ciudad</p>
+        </div>
+    </div>
+
+    <script>
+        function previewProductoFoto(event, previewId) {
+            const preview = document.getElementById(previewId);
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    preview.closest('.dropzone').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>

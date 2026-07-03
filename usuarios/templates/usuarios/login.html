@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - PuntoLocal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #E8F4FD;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #1A3A5C;
+            text-align: center;
+        }
+        h1 span { color: #28A745; }
+        .subtitulo {
+            text-align: center;
+            color: #4A9BD9;
+            margin-bottom: 30px;
+        }
+        form label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #1A3A5C;
+        }
+        form input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4A9BD9;
+            border-radius: 10px;
+            margin-top: 5px;
+            font-size: 1em;
+        }
+        form button {
+            width: 100%;
+            padding: 15px;
+            background: #28A745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        form button:hover {
+            background: #1e7e34;
+        }
+        .link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .link a {
+            color: #4A9BD9;
+            text-decoration: none;
+        }
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Punto<span>Local</span></h1>
+        <p class="subtitulo">Iniciá sesión en tu cuenta</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Iniciar sesión</button>
+        </form>
+        <div class="link">
+            ¿No tenés cuenta? <a href="{% url 'registro' %}">Registrate</a>
+        </div>
+        {% if form.errors %}
+            <div class="error">Usuario o contraseña incorrectos.</div>
+        {% endif %}
+    </div>
+</body>
+</html>
